@@ -9,22 +9,112 @@
 
 @layer utilities {
   .glass {
-    @apply bg-white/90 dark:bg-slate-900/80 backdrop-blur-lg border-b border-slate-300/80 dark:border-slate-700/50 shadow-sm dark:shadow-none;
+    @apply bg-white/70 dark:bg-slate-900/40 backdrop-blur-xl border-b border-white/20 dark:border-slate-700/30 shadow-glass dark:shadow-none;
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-neon to-accent-neon;
+    @apply bg-clip-text text-transparent bg-gradient-to-br from-primary-neon via-indigo-400 to-accent-neon;
   }
 
   .card-hover {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-primary/20;
+    @apply transition-all duration-500 hover:-translate-y-2 shadow-none hover:shadow-card-hover dark:hover:shadow-card-hover-dark;
+  }
+
+  .glow-sm {
+    @apply shadow-glow-sm;
+  }
+
+  .magnetic {
+    @apply transition-transform duration-200 ease-out;
+  }
+
+  .glass-premium {
+    @apply bg-white/5 dark:bg-slate-900/40 backdrop-blur-2xl border border-white/10 dark:border-slate-800/50 shadow-premium dark:shadow-none;
+  }
+
+  .glow-indigo {
+    @apply shadow-glow-indigo;
+  }
+
+  .noise {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .noise::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+    z-index: 0;
+    opacity: 0.05;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    animation: noise-move 0.2s infinite;
   }
 }
 
-/* Custom Keyframes for complex animations not covered by Tailwind default */
+/* Custom Keyframes */
+@keyframes noise-move {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-1%, -1%);
+  }
+
+  20% {
+    transform: translate(1%, 1%);
+  }
+
+  30% {
+    transform: translate(-2%, 1%);
+  }
+
+  40% {
+    transform: translate(1%, -2%);
+  }
+
+  50% {
+    transform: translate(-1%, 1%);
+  }
+
+  60% {
+    transform: translate(-2%, -2%);
+  }
+
+  70% {
+    transform: translate(1%, 1%);
+  }
+
+  80% {
+    transform: translate(-2%, 1%);
+  }
+
+  90% {
+    transform: translate(1%, -1%);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
 @keyframes dash {
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
   }
 }
 
@@ -32,4 +122,8 @@
   stroke-dasharray: 1000;
   stroke-dashoffset: 1000;
   animation: dash 3s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
 }

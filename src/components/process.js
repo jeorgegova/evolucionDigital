@@ -31,15 +31,16 @@ export const renderProcess = (element) => {
       
       <!-- Visual Side (Alternating) -->
       <div class="w-full md:w-1/2 ${i % 2 === 1 ? 'md:order-last' : ''}">
-        <div class="relative h-72 md:h-96 w-full bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden shadow-2xl transition-all duration-500 group-hover:scale-[1.02] group-hover:shadow-indigo-500/10 dark:group-hover:shadow-indigo-500/20">
+        <div class="relative h-72 md:h-96 w-full bg-white dark:bg-slate-950 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl transition-all duration-700 group-hover:scale-[1.02] group-hover:shadow-indigo-500/10">
            <!-- Decorative Background -->
-           <div class="absolute inset-0 bg-slate-50 dark:bg-slate-800/50">
-             <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#6366f1 1px, transparent 1px); background-size: 24px 24px;"></div>
+           <div class="absolute inset-0 noise opacity-20"></div>
+           <div class="absolute inset-0 bg-slate-50 dark:bg-slate-950">
+             <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#6366f1 1px, transparent 1px); background-size: 32px 32px;"></div>
            </div>
            
            <!-- Animation Container -->
            <div id="${s.visualId}" class="absolute inset-0 flex items-center justify-center">
-             <!-- SVG Injected via JS -->
+              <!-- SVG Injected via JS -->
            </div>
         </div>
       </div>

@@ -27,38 +27,28 @@ export const renderServices = (element) => {
   ]
 
   const serviceCards = services.map((s, idx) => `
-    <div class="service-card group relative bg-white dark:bg-slate-800/50 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-slate-500 transition-all duration-300 animate-on-scroll shadow-sm hover:shadow-xl overflow-hidden" data-id="${s.id}" style="transition-delay: ${idx * 100}ms">
+    <div class="service-card group relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 card-hover animate-on-scroll overflow-hidden" data-id="${s.id}" style="transition-delay: ${idx * 100}ms">
       
       <!-- Interactive Header -->
-      <div class="relative z-10 flex items-start justify-between mb-6">
-        <div class="p-3 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-700 shadow-sm group-hover:scale-110 transition-transform">
+      <div class="relative z-10 flex items-start justify-between mb-8">
+        <div class="p-4 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-sm group-hover:scale-110 group-hover:shadow-indigo-500/10 transition-all duration-500">
           ${s.icon}
         </div>
       </div>
       
-      <h3 class="relative z-10 text-xl font-bold mb-3 text-slate-900 dark:text-white transition-colors cursor-default select-none">${s.title}</h3>
-      <p class="relative z-10 text-sm text-slate-600 dark:text-slate-400 mb-8 leading-relaxed transition-colors cursor-default select-none">${s.desc}</p>
+      <h3 class="relative z-10 text-2xl font-bold mb-4 text-slate-900 dark:text-white transition-colors tracking-tight">${s.title}</h3>
+      <p class="relative z-10 text-slate-600 dark:text-slate-400 mb-8 leading-relaxed transition-colors">${s.desc}</p>
       
-      
-      <!-- Interaction Hint (Above visual) -->
-      <div class="flex justify-end mb-2 pr-1 opacity-80 group-hover:opacity-100 transition-opacity">
-           <span class="text-[10px] uppercase font-bold text-indigo-500 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded-md border border-indigo-100 dark:border-indigo-500/30 animate-pulse">
-             ${s.id === 'web' ? 'Arrastra los elementos' : 'Interactúa'}
-           </span>
-      </div>
-
       <!-- Interactive Visual Container -->
-      <div class="interactive-area relative z-10 h-48 w-full rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/50 overflow-hidden cursor-crosshair group-hover:border-indigo-400/30 transition-colors">
+      <div class="interactive-area relative z-10 h-56 w-full rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden cursor-crosshair group-hover:border-indigo-400/30 transition-colors">
         <!-- Visual Content Injected Here -->
-        <!-- Title Bar -->
-          <div class="h-3 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 flex items-center px-1.5 space-x-1">
-            <div class="w-1.5 h-1.5 rounded-full bg-red-400"></div>
-            <div class="w-1.5 h-1.5 rounded-full bg-amber-400"></div>
-            <div class="w-1.5 h-1.5 rounded-full bg-green-400"></div>
-          </div>
+        <div class="h-4 bg-slate-200/50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800 flex items-center px-2 space-x-1.5">
+          <div class="w-1.5 h-1.5 rounded-full bg-red-400/60"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-yellow-400/60"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-green-400/60"></div>
+        </div>
         <div id="visual-${s.id}" class="w-full h-full relative"></div>
       </div>
-
     </div>
   `).join('')
 
